@@ -507,6 +507,13 @@
 	};
 };
 
+&ipa {
+	status = "okay";
+	qcom,gsi-loader = "self";
+	memory-region = <&ipa_fw_mem>;
+	firmware-name = "qcom/sm8150/Xiaomi/raphael/ipa_fws.mbn";
+};
+
 &mdss_dsi0 {
 	vdda-supply = <&vdda_mipi_dsi0_1p2>;
 	status = "okay";
@@ -554,6 +561,19 @@
 		input-enable;
 		bias-pull-up;
 	};
+};
+
+&pm8150_rtc {
+       nvmem-cells = <&rtc_offset>;
+       nvmem-cell-names = "offset";
+       status = "okay";
+};
+
+&pm8150_sdam_2 {
+       status = "okay";
+       rtc_offset: rtc-offset@bc {
+               reg = <0xbc 0x4>;
+       };
 };
 
 &pm8150b_typec {
