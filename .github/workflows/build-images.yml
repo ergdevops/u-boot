@@ -7,7 +7,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        device: [sm7150-google-sunfish, sm7150-xiaomi-davinci, sm7150-xiaomi-surya-huaxing, sm7150-xiaomi-surya-tianma, sm7150-xiaomi-sweet, sm7150-xiaomi-toco, sm7150-xiaomi-tucana]
+        device: [sm8150-xiaomi-raphael]
         usb_mode: [host, peripheral]
 
     name: Build ${{ matrix.device }}
@@ -33,8 +33,7 @@ jobs:
       - name: Configure USB as host mode
         if: ${{ matrix.usb_mode == 'host' }}
         run: |
-          sed -i 's/dr_mode = "otg"/dr_mode = "host"/g' dts/upstream/src/arm64/qcom/sm7150-xiaomi-common.dtsi
-          sed -i 's/dr_mode = "otg"/dr_mode = "host"/g' dts/upstream/src/arm64/qcom/sm7150-google-sunfish.dts
+          sed -i 's/dr_mode = "otg"/dr_mode = "host"/g' dts/upstream/src/arm64/qcom/sm8150-xiaomi-raphael.dts
 
       - name: Configure U-Boot
         run: |
