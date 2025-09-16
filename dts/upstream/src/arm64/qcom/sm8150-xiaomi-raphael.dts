@@ -74,14 +74,6 @@
 		};
 	};
 
-	disp_vci_vreg: disp_vci_vreg {
-		compatible = "regulator-fixed";
-		regulator-name = "disp_vci_vreg";
-		enable-active-high;
-		regulator-boot-on;
-		gpio = <&tlmm 99 0>;
-	};
-
 	reserved-memory {
 		tz_mem: memory@86200000 {
 			no-map;
@@ -271,14 +263,14 @@
 		};
 
 		vdd_usb_hs_core:
-		vdda_mipi_csi_0_0p9:
-		vdda_mipi_csi_1_0p9:
-		vdda_mipi_csi_2_0p9:
-		vdda_mipi_csi_3_0p9:
-		vdda_mipi_dsi_0_0p9:
-		vdda_mipi_dsi_1_0p9:
-		vdda_mipi_dsi_0_pll_0p9:
-		vdda_mipi_dsi_1_pll_0p9:
+		vdda_csi_0_0p9:
+		vdda_csi_1_0p9:
+		vdda_csi_2_0p9:
+		vdda_csi_3_0p9:
+		vdda_dsi_0_0p9:
+		vdda_dsi_1_0p9:
+		vdda_dsi_0_pll_0p9:
+		vdda_dsi_1_pll_0p9:
 		vdda_pcie_1ln_core:
 		vdda_pcie_2ln_core:
 		vdda_pll_hv_cc_ebi01:
@@ -346,7 +338,7 @@
 		};
 
 		vreg_l14a_1p8: ldo14 {
-			regulator-min-microvolt = <1880000>;
+			regulator-min-microvolt = <1800000>;
 			regulator-max-microvolt = <1880000>;
 			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
 		};
@@ -425,7 +417,6 @@
 		vdda_hv_ebi3:
 		vdda_hv_refgen0:
 		vdda_mipi_dsi0_1p2:
-		vdda_mipi_dsi1_1p2:
 		vdda_qlink_hv_ck:
 		vreg_l3c_1p2: ldo3 {
 			regulator-min-microvolt = <1200000>;
@@ -544,7 +535,7 @@
 		reg = <0>;
 		status = "okay";
 		
-		vddio-supply = <&disp_vci_vreg>;
+		vddio-supply = <&vreg_l14a_1p8>;
 		vdd3p3-supply = <&vreg_l13a_2p7>;
 		vsn-supply = <&vreg_ibb>;
 		vsp-supply = <&vreg_lab>;
@@ -553,8 +544,7 @@
 		reset-gpios = <&tlmm 6 GPIO_ACTIVE_LOW>;
 		
 		pinctrl-names = "default", "sleep";
-		pinctrl-0 = <&panel_default>;
-		pinctrl-1 = <&panel_sleep>;
+		pinctrl-0 = <&panel_reset_pin &panel_te_pin>;
 
 		port {
 			panel_in: endpoint {
@@ -747,36 +737,20 @@
 	gpio-reserved-ranges = <0 4>, <126 4>;
 
 	/* GPIOs for display panel */
-	panel_default: panel-default-state {
-		te-pins {
-			pins = "gpio8";
-			function = "mdp_vsync";
-			drive-strength = <2>;
-			bias-pull-down;
-		};
-
-		reset-pins {
-			pins = "gpio6";
-			function = "gpio";
-			drive-strength = <8>;
-			bias-disable;
-		};
+	panel_reset_pin: panel-reset-state {
+		pins = "gpio6";
+		function = PMIC_GPIO_FUNC_FUNC1;
+		qcom,drive-strength = <PMIC_GPIO_STRENGTH_MED>;
+		bias-disable;
+		output-low;
+		power-source = <1>;
 	};
 
-	panel_sleep: panel-sleep-state {
-		te-pins {
-			pins = "gpio8";
-			function = "mdp_vsync";
-			drive-strength = <2>;
-			bias-pull-down;
-		};
-
-		reset-pins {
-			pins = "gpio6";
-			function = "gpio";
-			drive-strength = <8>;
-			bias-disable;
-		};
+	panel_te_pin: panel-te-state {
+		pins = "gpio8";
+		function = "mdp_vsync";
+		drive-strength = <2>;
+		bias-pull-down;
 	};
 
 	/* GPIOs for QUP UART */
