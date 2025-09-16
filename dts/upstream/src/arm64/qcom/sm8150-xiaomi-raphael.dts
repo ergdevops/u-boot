@@ -74,6 +74,14 @@
 		};
 	};
 
+	disp_vci_vreg: disp_vci_vreg {
+		compatible = "regulator-fixed";
+		regulator-name = "disp_vci_vreg";
+		enable-active-high;
+		regulator-boot-on;
+		gpio = <&tlmm 99 0>;
+	};
+
 	reserved-memory {
 		tz_mem: memory@86200000 {
 			no-map;
@@ -536,7 +544,7 @@
 		reg = <0>;
 		status = "okay";
 		
-		vddio-supply = <&vreg_l14a_1p8>;
+		vddio-supply = <&disp_vci_vreg>;
 		vdd3p3-supply = <&vreg_l13a_2p7>;
 		vsn-supply = <&vreg_ibb>;
 		vsp-supply = <&vreg_lab>;
