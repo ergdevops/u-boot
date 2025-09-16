@@ -263,14 +263,14 @@
 		};
 
 		vdd_usb_hs_core:
-		vdda_csi_0_0p9:
-		vdda_csi_1_0p9:
-		vdda_csi_2_0p9:
-		vdda_csi_3_0p9:
-		vdda_dsi_0_0p9:
-		vdda_dsi_1_0p9:
-		vdda_dsi_0_pll_0p9:
-		vdda_dsi_1_pll_0p9:
+		vdda_mipi_csi_0_0p9:
+		vdda_mipi_csi_1_0p9:
+		vdda_mipi_csi_2_0p9:
+		vdda_mipi_csi_3_0p9:
+		vdda_mipi_dsi_0_0p9:
+		vdda_mipi_dsi_1_0p9:
+		vdda_mipi_dsi_0_pll_0p9:
+		vdda_mipi_dsi_1_pll_0p9:
 		vdda_pcie_1ln_core:
 		vdda_pcie_2ln_core:
 		vdda_pll_hv_cc_ebi01:
@@ -338,7 +338,7 @@
 		};
 
 		vreg_l14a_1p8: ldo14 {
-			regulator-min-microvolt = <1800000>;
+			regulator-min-microvolt = <1880000>;
 			regulator-max-microvolt = <1880000>;
 			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
 		};
@@ -417,6 +417,7 @@
 		vdda_hv_ebi3:
 		vdda_hv_refgen0:
 		vdda_mipi_dsi0_1p2:
+		vdda_mipi_dsi1_1p2:
 		vdda_qlink_hv_ck:
 		vreg_l3c_1p2: ldo3 {
 			regulator-min-microvolt = <1200000>;
