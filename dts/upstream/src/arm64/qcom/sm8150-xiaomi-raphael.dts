@@ -766,32 +766,6 @@
 			bias-pull-up;
 		};
 	};
-
-	/* GPIOs for touch panel */
-	tp_active: tp_active {
-			pins = "gpio122", "gpio54";
-			function = "gpio";
-			drive-strength = <16>;
-			bias-pull-up;
-	};
-	
-	tp_int_suspend: tp_int_suspend {
-			pins = "gpio122";
-			function = "gpio";
-			drive-strength = <16>;
-			input-enable;
-			slew-rate = <0>;
-			bias-pull-up = <00>;
-	};
-
-	tp_reset_suspend: tp_reset_suspend {
-			pins = "gpio54";
-			function = "gpio";
-			drive-strength = <16>;
-			slew-rate = <1>;
-			bias-disable;
-			output-high;
-	};
 };
 
 &uart2 {
