@@ -498,7 +498,6 @@
 	clock-frequency = <100000>;
 	status = "okay";
 	goodix@5d {
-	touchscreen: goodix@5d {
 		compatible = "goodix,gt9886";
 		reg = <0x5d>;
 		interrupts-extended = <&tlmm 122 IRQ_TYPE_LEVEL_LOW>;
