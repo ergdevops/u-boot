@@ -781,7 +781,7 @@
 			drive-strength = <16>;
 			input-enable;
 			slew-rate = <0>;
-			bias-pull-up;
+			bias-pull-up = <00>;
 	};
 
 	tp_reset_suspend: tp_reset_suspend {
