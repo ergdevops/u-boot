@@ -220,6 +220,13 @@
 		enable-gpios = <&tlmm 98 GPIO_ACTIVE_HIGH>;
 		regulator-boot-on;
 	};
+
+	vreg_disp_1p8: regulator_tp_1p8 {
+		compatible = "regulator-fixed";
+		regulator-name = "tp_1p8";
+		enable-gpios = <&tlmm 100 GPIO_ACTIVE_HIGH>;
+		regulator-boot-on;
+	};
 };
 
 &apps_rsc {
@@ -563,7 +570,7 @@
 		status = "okay";
 		
 		vddio-supply = <&vreg_l14a_1p8>;
-		vdd3p3-supply = <&disp_vci_vreg>;
+		vdd3p3-supply = <&vreg_l13a_2p7>;
 		vsn-supply = <&vreg_ibb>;
 		vsp-supply = <&vreg_lab>;
 
