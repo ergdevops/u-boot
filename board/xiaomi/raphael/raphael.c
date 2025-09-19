@@ -27,10 +27,7 @@
 
 DECLARE_GLOBAL_DATA_PTR;
 
-int board_init(void)
-{
-	return 0;
-}
+/* Board initialization handled by generic Snapdragon board */
 
 /* Check for vol- button pressed */
 int misc_init_r(void)
@@ -58,11 +55,7 @@ int misc_init_r(void)
 	return 0;
 }
 
-void reset_cpu(void)
-{
-	/* Use PSCI SYSTEM_RESET function */
-	psci_system_reset();
-}
+/* Reset function handled by sysreset-uclass.c */
 
 /*
  * Board specific fastboot response for oem commands
@@ -84,49 +77,22 @@ int fastboot_set_reboot_flag(enum fastboot_reboot_reason reason)
 	return 0;
 }
 
-int board_usb_init(int index, enum usb_init_type init)
-{
-	/* USB is handled by the controller driver */
-	return 0;
-}
+/* USB initialization handled by generic Snapdragon board */
 
-int board_mmc_init(struct bd_info *bis)
-{
-	/* MMC is handled by the controller driver */
-	return 0;
-}
-
-/*
- * Provide board-specific memory layout information
- * This is important for proper memory mapping
- */
-int dram_init(void)
-{
-	/* 
-	 * K20 Pro variants:
-	 * - 6GB/128GB model
-	 * - 8GB/256GB model  
-	 * - 12GB/512GB model (China exclusive)
-	 * 
-	 * We'll detect dynamically, but default to 6GB for safety
-	 */
-	gd->ram_size = 0x180000000ULL; /* 6GB */
-	
-	return 0;
-}
-
-int dram_init_banksize(void)
-{
-	/* Single bank configuration */
-	gd->bd->bi_dram[0].start = CONFIG_SYS_SDRAM_BASE;
-	gd->bd->bi_dram[0].size = gd->ram_size;
-
-	return 0;
-}
+/* MMC, memory initialization handled by generic Snapdragon board */
 
 /*
  * Return the current mallinfo as a flat size.
  */
+/*
+ * Device tree board setup - required for CONFIG_OF_BOARD_SETUP
+ */
+int ft_board_setup(void *blob, struct bd_info *bd)
+{
+	/* Device tree modifications for Xiaomi K20 Pro if needed */
+	return 0;
+}
+
 phys_addr_t board_get_usable_ram_top(phys_size_t total_size)
 {
 	/*

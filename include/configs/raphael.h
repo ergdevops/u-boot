@@ -29,20 +29,12 @@
 /* Fastboot */
 #define CONFIG_FASTBOOT_USB_DEV		0
 
-/* Android boot image */
-#define CONFIG_ANDROID_BOOT_IMAGE
-
 /* Console */
 #define CONFIG_SYS_BAUDRATE_TABLE	{ 115200, 230400, 460800, 921600 }
 
-/* Memory layout for fastboot/Android */
-#define CONFIG_FASTBOOT_BUF_SIZE	0x20000000	/* 512MB */
-
 /* Board-specific defines */
 #define CONFIG_MISC_INIT_R
-#define CONFIG_BOARD_LATE_INIT
 
-/* FDT */
-#define CONFIG_OF_BOARD_SETUP
+/* Android Boot Image, Fastboot, Board Late Init, FDT setup - handled by Kconfig */
 
 #endif /* __XIAOMI_RAPHAEL_H */
