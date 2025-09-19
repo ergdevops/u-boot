@@ -74,6 +74,15 @@
 		};
 	};
 
+	disp_vci_vreg: disp_vci_vreg {
+		compatible = "gpio-regulator";
+		regulator-name = "disp_vci_vreg";
+		vin-supply = <&vreg_bob>;
+		enable-gpios = <&tlmm 99 GPIO_ACTIVE_HIGH>;
+		regulator-min-microvolt = <3000000>;
+		regulator-max-microvolt = <3000000>;
+	};
+
 	reserved-memory {
 		tz_mem: memory@86200000 {
 			no-map;
@@ -206,6 +215,16 @@
 
 		vin-supply = <&vph_pwr>;
 	};
+
+	vreg_tp_3p3: regulator_tp_3p3 {
+		compatible = "gpio-regulator";
+		regulator-name = "tp_3p3";
+		enable-gpios = <&gpio 98 GPIO_ACTIVE_HIGH>;
+		vin-supply = <&vreg_bob>;
+		regulator-min-microvolt = <3000000>;
+		regulator-max-microvolt = <3300000>;
+	};
+
 };
 
 &apps_rsc {
@@ -262,6 +281,16 @@
 			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
 		};
 
+		/* L4A supplies VDD_LPI_MX_* (VDD_LPI_MX_A_1). Board label: vreg_l4a_0p75.
+		* PM8150 device spec: L4A nominal = 0.816 V, active min = 0.752 V, active max = 0.904 V,
+		* IRATED = 300 mA. If the board programs L4A to ~0.752 V, keep min=752000 and max=816000.
+		*/
+		vreg_l4a_0p75: ldo4 {
+			regulator-min-microvolt = <752000>;
+			regulator-max-microvolt = <816000>;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+		};
+
                 vdd_usb_hs_core:
 		vdda_mipi_csi_0_0p9:
 		vdda_mipi_csi_1_0p9:
@@ -299,6 +328,14 @@
 			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
 		};
 
+		/* PM8150 LDO8 (L8A) — supplies vreg_l8a_0p75
+		* Device spec: nominal 0.752 V, active min 0.752 V, active max 0.904 V, IRATED = 300 mA
+		*/
+		vreg_l8a_0p75: ldo8 {
+                        regulator-min-microvolt = <752000>;                              
+                        regulator-max-microvolt = <816000>;
+		};
+
 		vddpx_10:
 		vreg_l9a_1p2: ldo9 {
 			regulator-min-microvolt = <1200000>;
@@ -306,9 +343,9 @@
 			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
 		};
 
-		vreg_l10a_2p5: ldo10 {
-                        regulator-min-microvolt = <2856000>;
-			regulator-max-microvolt = <3104000>;
+		vreg_l10a_2p85: ldo10 {
+			regulator-min-microvolt = <2850000>;
+			regulator-max-microvolt = <2960000>;
 			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
 		};
 
@@ -358,6 +395,12 @@
 		vreg_l17a_3p0: ldo17 {
 			regulator-min-microvolt = <2856000>;
 			regulator-max-microvolt = <3008000>;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+		};
+
+		vreg_l18a_1p05: ldo18 {
+			regulator-min-microvolt = <800000>;
+			regulator-max-microvolt = <800000>;
 			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
 		};
 	};
@@ -502,7 +545,7 @@
 		reg = <0x5d>;
 		interrupts-extended = <&tlmm 122 IRQ_TYPE_LEVEL_LOW>;
 		reset-gpios = <&tlmm 54 GPIO_ACTIVE_LOW>;
-		avdd-supply = <&vreg_l7c_3p0>;
+		avdd-supply = <&vreg_tp_3p3>;
 		touchscreen-size-x = <1080>;
 		touchscreen-size-y = <2340>;
 	};
@@ -524,7 +567,7 @@
 		status = "okay";
 		
 		vddio-supply = <&vreg_l14a_1p8>;
-		vdd3p3-supply = <&vreg_l13a_2p7>;
+		vdd3p3-supply = <&disp_vci_vreg>;
 		vsn-supply = <&vreg_ibb>;
 		vsp-supply = <&vreg_lab>;
 
@@ -766,6 +809,32 @@
 			bias-pull-up;
 		};
 	};
+
+	/* GPIOs for touch panel */
+	tp_active: tp_active {
+			pins = "gpio122", "gpio54";
+			function = "gpio";
+			drive-strength = <16>;
+			bias-pull-up;
+	};
+	
+	tp_int_suspend: tp_int_suspend {
+			pins = "gpio122";
+			function = "gpio";
+			drive-strength = <16>;
+			input-enable;
+			slew-rate = <0>;
+			bias-pull-up;
+	};
+
+	tp_reset_suspend: tp_reset_suspend {
+			pins = "gpio54";
+			function = "gpio";
+			drive-strength = <16>;
+			slew-rate = <1>;
+			bias-disable;
+			output-high;
+	};
 };
 
 &uart2 {
@@ -793,7 +862,7 @@
 
 	reset-gpios = <&tlmm 175 GPIO_ACTIVE_LOW>;
 
-	vcc-supply = <&vreg_l10a_2p5>;
+	vcc-supply = <&vreg_l10a_2p85>;
 	vcc-max-microamp = <750000>;
 	vccq-supply = <&vreg_l9a_1p2>;
 	vccq-max-microamp = <700000>;
