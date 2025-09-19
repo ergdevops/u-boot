@@ -18,6 +18,9 @@
 #include <asm/io.h>
 #include <linux/bitops.h>
 #include <asm/psci.h>
+#include <fastboot.h>
+#include <usb.h>
+#include <asm/types.h>
 #include <asm/gpio.h>
 #include <mmc.h>
 #include <power/pmic.h>
@@ -124,7 +127,7 @@ int dram_init_banksize(void)
 /*
  * Return the current mallinfo as a flat size.
  */
-ulong board_get_usable_ram_top(ulong total_size)
+phys_addr_t board_get_usable_ram_top(phys_size_t total_size)
 {
 	/*
 	 * Ensure U-Boot stays below reserved memory regions

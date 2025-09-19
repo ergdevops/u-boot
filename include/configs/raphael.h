@@ -9,7 +9,7 @@
 #ifndef __XIAOMI_RAPHAEL_H
 #define __XIAOMI_RAPHAEL_H
 
-#include <configs/qcom-common.h>
+#include <configs/qcom.h>
 
 /* Generic Timer Definitions */
 #define COUNTER_FREQUENCY		19200000
