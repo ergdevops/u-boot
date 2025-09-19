@@ -219,7 +219,7 @@
 	vreg_tp_3p3: regulator_tp_3p3 {
 		compatible = "gpio-regulator";
 		regulator-name = "tp_3p3";
-		enable-gpios = <&gpio 98 GPIO_ACTIVE_HIGH>;
+		enable-gpios = <&tlmm 98 GPIO_ACTIVE_HIGH>;
 		vin-supply = <&vreg_bob>;
 		regulator-min-microvolt = <3000000>;
 		regulator-max-microvolt = <3300000>;
