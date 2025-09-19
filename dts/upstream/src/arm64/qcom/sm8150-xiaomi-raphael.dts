@@ -81,6 +81,7 @@
 		enable-gpios = <&tlmm 99 GPIO_ACTIVE_HIGH>;
 		regulator-min-microvolt = <3000000>;
 		regulator-max-microvolt = <3000000>;
+		regulator-boot-on;
 	};
 
 	reserved-memory {
@@ -223,8 +224,8 @@
 		vin-supply = <&vreg_bob>;
 		regulator-min-microvolt = <3000000>;
 		regulator-max-microvolt = <3300000>;
+		regulator-boot-on;
 	};
-
 };
 
 &apps_rsc {
