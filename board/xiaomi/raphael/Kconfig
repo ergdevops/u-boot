@@ -1,0 +1,16 @@
+if TARGET_XIAOMI_RAPHAEL
+
+config SYS_BOARD
+	default "raphael"
+
+config SYS_VENDOR
+	default "xiaomi"
+
+config SYS_CONFIG_NAME
+	default "xiaomi_raphael"
+
+config SYS_SOC
+	default "sm8150"
+
+
+endif

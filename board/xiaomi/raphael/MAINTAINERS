@@ -1,0 +1,6 @@
+Xiaomi Redmi K20 Pro (raphael)
+M:	Piyush Raj Chouhan <piyushchouhan1598@gmail.com>
+S:	Maintained
+F:	board/xiaomi/raphael/
+F:	configs/sm8150-xiaomi-raphael_defconfig
+F:	include/configs/xiaomi_raphael.h
