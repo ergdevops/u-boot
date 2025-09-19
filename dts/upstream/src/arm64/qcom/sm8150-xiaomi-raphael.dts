@@ -215,7 +215,7 @@
 	};
 
 	vreg_tp_3p3: regulator_tp_3p3 {
-		compatible = "gpio-regulator";
+		compatible = "regulator-fixed";
 		regulator-name = "tp_3p3";
 		enable-gpios = <&tlmm 98 GPIO_ACTIVE_HIGH>;
 		regulator-boot-on;
